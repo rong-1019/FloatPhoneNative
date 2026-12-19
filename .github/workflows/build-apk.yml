@@ -1,0 +1,107 @@
+name: Build APK
+
+# 可选 Secrets：
+#   SUPABASE_URL / SUPABASE_ANON_KEY          打包进 BuildConfig 的 Supabase 配置
+#   ANDROID_KEYSTORE_BASE64                   release keystore 的 base64（单行）
+#   ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD
+# 未配置签名相关 Secret 时，自动降级为 debug 包（debug 签名，可直接安装）。
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_SCHEMA: ${{ vars.SUPABASE_SCHEMA }}
+      SUPABASE_TABLE: ${{ vars.SUPABASE_TABLE }}
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 只在配置了 keystore secret 时解码；输出路径写入 GITHUB_ENV，
+      # 后续步骤通过 env.SIGNING_STORE_FILE 判断走 release 还是 debug。
+      - name: Decode release keystore
+        if: env.KEYSTORE_BASE64 != ''
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          echo "keystore decoded: $(wc -c < "$RUNNER_TEMP/release.keystore") bytes"
+
+      - name: Build signed release APK
+        if: env.SIGNING_STORE_FILE != ''
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace assembleRelease \
+            -PSUPABASE_URL="$SUPABASE_URL" \
+            -PSUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            -PSUPABASE_SCHEMA="${SUPABASE_SCHEMA:-public}" \
+            -PSUPABASE_TABLE="${SUPABASE_TABLE:-messages}"
+
+      - name: Build debug APK (no signing secrets)
+        if: env.SIGNING_STORE_FILE == ''
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug \
+            -PSUPABASE_URL="$SUPABASE_URL" \
+            -PSUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            -PSUPABASE_SCHEMA="${SUPABASE_SCHEMA:-public}" \
+            -PSUPABASE_TABLE="${SUPABASE_TABLE:-messages}"
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk \
+               "dist/floatphone-native-${GITHUB_SHA::7}.apk"
+          elif [ -f app/build/outputs/apk/debug/app-debug.apk ]; then
+            echo "::warning::未找到已签名的 release APK，改用 debug APK"
+            cp app/build/outputs/apk/debug/app-debug.apk \
+               "dist/floatphone-native-${GITHUB_SHA::7}-debug.apk"
+          else
+            echo "::error::没有生成任何 APK"
+            exit 1
+          fi
+          ls -lh dist
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: floatphone-native-apk
+          path: dist/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true

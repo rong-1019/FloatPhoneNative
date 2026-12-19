@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小手机</string>
+
+    <!-- 通知渠道 -->
+    <string name="service_channel_name">小手机前台服务</string>
+    <string name="service_channel_desc">保持后台消息通道常驻</string>
+    <string name="message_channel_name">新消息提醒</string>
+    <string name="message_channel_desc">收到新消息时弹出系统通知</string>
+
+    <!-- 常驻通知 -->
+    <string name="service_notification_title">小手机运行中</string>
+    <string name="service_status_connecting">正在连接消息通道…</string>
+    <string name="service_status_connected">消息通道已连接，后台收消息中</string>
+    <string name="service_status_reconnecting">连接中断，正在自动重连…</string>
+    <string name="service_status_unconfigured">未配置 Supabase，暂不接收后台消息</string>
+    <string name="action_stop_service">停止</string>
+
+    <!-- 消息通知 -->
+    <string name="message_title_user">你收到一条新消息</string>
+    <string name="message_title_assistant">小手机新消息</string>
+    <string name="notification_permission_denied">未授予通知权限，新消息将无法弹出系统通知</string>
+
+    <!-- 后台保活引导 -->
+    <string name="battery_dialog_title">保持后台收消息</string>
+    <string name="battery_dialog_message">系统会限制后台应用的联网和运行。建议允许“小手机”忽略电池优化，并在厂商设置中允许自启动/后台活动，否则熄屏后可能收不到消息。</string>
+    <string name="battery_dialog_confirm">去允许</string>
+    <string name="battery_dialog_app_settings">应用设置</string>
+    <string name="battery_dialog_later">稍后</string>
+
+    <!-- 文件选择 -->
+    <string name="file_chooser_title">选择文件</string>
+</resources>
