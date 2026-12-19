@@ -1,10 +1,10 @@
-package app.floatphone.native.receiver
+package app.floatphone.shell.receiver
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import app.floatphone.native.service.FloatService
+import app.floatphone.shell.service.FloatService
 
 /**
  * 开机 / 应用更新后恢复前台服务，避免重启手机后后台消息通道彻底消失。

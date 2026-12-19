@@ -1,4 +1,4 @@
-package app.floatphone.native.data
+package app.floatphone.shell.data
 
 import androidx.room.Dao
 import androidx.room.Insert

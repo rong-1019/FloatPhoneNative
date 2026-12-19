@@ -36,7 +36,8 @@ val hasReleaseSigning: Boolean = signingStorePath != null &&
     !signingKeyPassword.isNullOrBlank()
 
 android {
-    namespace = "app.floatphone.native"
+    // namespace 用于生成 R / BuildConfig，必须是合法 Java 包名（native 是关键字）
+    namespace = "app.floatphone.shell"
     compileSdk = 34
 
     signingConfigs {

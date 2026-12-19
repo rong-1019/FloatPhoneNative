@@ -1,4 +1,4 @@
-package app.floatphone.native.service
+package app.floatphone.shell.service
 
 import android.Manifest
 import android.app.Notification
@@ -12,8 +12,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import app.floatphone.native.MainActivity
-import app.floatphone.native.R
+import app.floatphone.shell.MainActivity
+import app.floatphone.shell.R
 import java.util.concurrent.atomic.AtomicInteger
 
 object NotificationHelper {

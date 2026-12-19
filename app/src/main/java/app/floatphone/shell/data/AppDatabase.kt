@@ -1,4 +1,4 @@
-package app.floatphone.native.data
+package app.floatphone.shell.data
 
 import android.content.Context
 import androidx.room.Database

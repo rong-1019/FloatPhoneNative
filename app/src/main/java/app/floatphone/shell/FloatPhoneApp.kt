@@ -1,7 +1,7 @@
-package app.floatphone.native
+package app.floatphone.shell
 
 import android.app.Application
-import app.floatphone.native.service.NotificationHelper
+import app.floatphone.shell.service.NotificationHelper
 
 class FloatPhoneApp : Application() {
 

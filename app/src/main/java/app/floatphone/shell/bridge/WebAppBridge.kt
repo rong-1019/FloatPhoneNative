@@ -1,4 +1,4 @@
-package app.floatphone.native.bridge
+package app.floatphone.shell.bridge
 
 import android.content.Context
 import android.content.Intent
@@ -7,14 +7,14 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.webkit.JavascriptInterface
-import app.floatphone.native.BuildConfig
-import app.floatphone.native.data.Message
-import app.floatphone.native.data.MessageDao
-import app.floatphone.native.data.Setting
-import app.floatphone.native.data.SettingDao
-import app.floatphone.native.realtime.RealtimeBus
-import app.floatphone.native.realtime.RealtimeStatus
-import app.floatphone.native.service.NotificationHelper
+import app.floatphone.shell.BuildConfig
+import app.floatphone.shell.data.Message
+import app.floatphone.shell.data.MessageDao
+import app.floatphone.shell.data.Setting
+import app.floatphone.shell.data.SettingDao
+import app.floatphone.shell.realtime.RealtimeBus
+import app.floatphone.shell.realtime.RealtimeStatus
+import app.floatphone.shell.service.NotificationHelper
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject

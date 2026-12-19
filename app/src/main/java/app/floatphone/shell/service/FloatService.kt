@@ -1,4 +1,4 @@
-package app.floatphone.native.service
+package app.floatphone.shell.service
 
 import android.app.Service
 import android.content.Context
@@ -6,16 +6,16 @@ import android.content.Intent
 import android.os.IBinder
 import android.util.Log
 import androidx.core.content.ContextCompat
-import app.floatphone.native.BuildConfig
-import app.floatphone.native.R
-import app.floatphone.native.data.AppDatabase
-import app.floatphone.native.data.Message
-import app.floatphone.native.realtime.RealtimeBus
-import app.floatphone.native.realtime.RealtimeConfig
-import app.floatphone.native.realtime.RealtimeEvent
-import app.floatphone.native.realtime.RealtimeStatus
-import app.floatphone.native.realtime.SupabaseRealtimeClient
-import app.floatphone.native.util.TimeUtils
+import app.floatphone.shell.BuildConfig
+import app.floatphone.shell.R
+import app.floatphone.shell.data.AppDatabase
+import app.floatphone.shell.data.Message
+import app.floatphone.shell.realtime.RealtimeBus
+import app.floatphone.shell.realtime.RealtimeConfig
+import app.floatphone.shell.realtime.RealtimeEvent
+import app.floatphone.shell.realtime.RealtimeStatus
+import app.floatphone.shell.realtime.SupabaseRealtimeClient
+import app.floatphone.shell.util.TimeUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -231,8 +231,8 @@ class FloatService : Service() {
         private const val TAG = "FloatService"
         private const val MAX_REMEMBERED_REMOTE_IDS = 200
 
-        const val ACTION_STOP = "app.floatphone.native.action.STOP"
-        const val ACTION_RELOAD = "app.floatphone.native.action.RELOAD"
+        const val ACTION_STOP = "app.floatphone.shell.action.STOP"
+        const val ACTION_RELOAD = "app.floatphone.shell.action.RELOAD"
 
         /** 网页 / Activity 使用的 Supabase 配置键（存在 settings 表里）。 */
         const val KEY_SUPABASE_URL = "supabase_url"

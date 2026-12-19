@@ -1,4 +1,4 @@
-package app.floatphone.native.realtime
+package app.floatphone.shell.realtime
 
 import org.json.JSONObject
 

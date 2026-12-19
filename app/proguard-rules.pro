@@ -1,5 +1,5 @@
 # @JavascriptInterface 方法不会被混淆器识别，必须保留
--keepclassmembers class app.floatphone.native.bridge.WebAppBridge {
+-keepclassmembers class app.floatphone.shell.bridge.WebAppBridge {
     public *;
 }
 -keepattributes JavascriptInterface

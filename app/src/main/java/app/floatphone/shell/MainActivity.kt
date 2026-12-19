@@ -1,4 +1,4 @@
-package app.floatphone.native
+package app.floatphone.shell
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -29,11 +29,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import app.floatphone.native.bridge.WebAppBridge
-import app.floatphone.native.data.AppDatabase
-import app.floatphone.native.databinding.ActivityMainBinding
-import app.floatphone.native.realtime.RealtimeBus
-import app.floatphone.native.service.FloatService
+import app.floatphone.shell.bridge.WebAppBridge
+import app.floatphone.shell.data.AppDatabase
+import app.floatphone.shell.databinding.ActivityMainBinding
+import app.floatphone.shell.realtime.RealtimeBus
+import app.floatphone.shell.service.FloatService
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import org.json.JSONObject

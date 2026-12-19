@@ -1,4 +1,4 @@
-package app.floatphone.native.util
+package app.floatphone.shell.util
 
 import java.text.SimpleDateFormat
 import java.util.Locale
