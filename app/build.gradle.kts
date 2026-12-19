@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -28,7 +30,7 @@ val signingStorePassword: String? = System.getenv("SIGNING_STORE_PASSWORD")
 val signingKeyAlias: String? = System.getenv("SIGNING_KEY_ALIAS")
 val signingKeyPassword: String? = System.getenv("SIGNING_KEY_PASSWORD")
 val hasReleaseSigning: Boolean = signingStorePath != null &&
-    java.io.File(signingStorePath).isFile &&
+    File(signingStorePath).isFile &&
     !signingStorePassword.isNullOrBlank() &&
     !signingKeyAlias.isNullOrBlank() &&
     !signingKeyPassword.isNullOrBlank()
@@ -40,7 +42,7 @@ android {
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
-                storeFile = java.io.File(signingStorePath!!)
+                storeFile = File(signingStorePath!!)
                 storePassword = signingStorePassword
                 keyAlias = signingKeyAlias
                 keyPassword = signingKeyPassword
